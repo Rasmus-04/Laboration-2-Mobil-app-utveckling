@@ -1,5 +1,6 @@
 ﻿using ConcertBooking.Data.Context;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace ConcertBooking.Data.Repositories;
 
@@ -27,6 +28,13 @@ public class Repository<T> : IRepository<T> where T : class
     public async Task AddAsync(T entity, CancellationToken cancellationToken = default)
     {
         await DbSet.AddAsync(entity, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<T>> FindAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default)
+    {
+        return await DbSet
+            .Where(predicate)
+            .ToListAsync(cancellationToken);
     }
 
     public void Update(T entity)

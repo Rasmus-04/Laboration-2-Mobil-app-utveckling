@@ -1,6 +1,21 @@
 @ConcertBooking.API_HostAddress = http://localhost:5148
 
-GET {{ConcertBooking.API_HostAddress}}/weatherforecast/
-Accept: application/json
 
-###
+### Hämta alla bokningar
+GET https://localhost:7237/api/Booking
+
+### Skapa en bokning
+POST https://localhost:7237/api/Booking
+Content-Type: application/json
+
+{
+    "performanceId": 122,
+    "customerName": "Test Customer",
+    "customerEmail": "test@example.com"
+}
+
+### Hämta bokningen
+GET https://localhost:7237/api/Booking/1
+
+### Avboka bokningen
+DELETE https://localhost:7237/api/Booking/1
