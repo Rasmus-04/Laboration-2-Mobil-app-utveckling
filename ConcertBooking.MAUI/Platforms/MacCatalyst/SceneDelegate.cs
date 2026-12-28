@@ -1,6 +1,6 @@
 using Foundation;
 
-namespace Laboration_2_Rasmus_Serrestam
+namespace ConcertBooking.MAUI.Platforms.MacCatalyst
 {
     [Register("SceneDelegate")]
     public class SceneDelegate : MauiUISceneDelegate

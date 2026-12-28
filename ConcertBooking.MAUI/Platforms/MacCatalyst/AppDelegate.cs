@@ -1,6 +1,7 @@
-﻿using Foundation;
+﻿using ConcertBooking.MAUI;
+using Foundation;
 
-namespace Laboration_2_Rasmus_Serrestam
+namespace ConcertBooking.MAUI.Platforms.MacCatalyst
 {
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate

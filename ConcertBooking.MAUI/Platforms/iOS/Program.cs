@@ -1,7 +1,7 @@
 ﻿using ObjCRuntime;
 using UIKit;
 
-namespace Laboration_2_Rasmus_Serrestam
+namespace ConcertBooking.MAUI.Platforms.iOS
 {
     public class Program
     {

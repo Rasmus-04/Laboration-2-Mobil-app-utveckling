@@ -1,7 +1,8 @@
 ﻿using Android.App;
 using Android.Runtime;
+using ConcertBooking.MAUI;
 
-namespace Laboration_2_Rasmus_Serrestam
+namespace ConcertBooking.MAUI.Platforms.Android
 {
     [Application]
     public class MainApplication : MauiApplication

@@ -1,7 +1,9 @@
 ﻿using Microsoft.Extensions.Logging;
+using Laboration_2_Rasmus_Serrestam;
 using ConcertBooking.MAUI.Services;
+using ConcertBooking.MAUI.ViewModels;
 
-namespace Laboration_2_Rasmus_Serrestam
+namespace ConcertBooking.MAUI
 {
     public static class MauiProgram
     {
@@ -23,6 +25,7 @@ namespace Laboration_2_Rasmus_Serrestam
             builder.Services.AddSingleton(new HttpClient{BaseAddress = new Uri("https://localhost:7237/")});
 
             builder.Services.AddSingleton<ApiService>();
+            builder.Services.AddTransient<ConcertViewModel>();
 
             return builder.Build();
         }
