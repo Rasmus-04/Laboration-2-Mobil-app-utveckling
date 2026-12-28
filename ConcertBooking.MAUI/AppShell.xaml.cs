@@ -1,10 +1,9 @@
-﻿namespace Laboration_2_Rasmus_Serrestam
+﻿namespace Laboration_2_Rasmus_Serrestam;
+
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    public AppShell()
     {
-        public AppShell()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
 }

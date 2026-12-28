@@ -3,12 +3,12 @@
     x:Class="Laboration_2_Rasmus_Serrestam.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:Laboration_2_Rasmus_Serrestam"
-    Title="Laboration_2_Rasmus_Serrestam">
+    xmlns:views="clr-namespace:ConcertBooking.MAUI.Views"
+    Title="Concert Booking">
 
     <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Title="Concerts"
+        ContentTemplate="{DataTemplate views:ConcertPage}"
+        Route="ConcertPage" />
 
 </Shell>

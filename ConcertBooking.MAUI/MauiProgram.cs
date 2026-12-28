@@ -2,6 +2,7 @@
 using Laboration_2_Rasmus_Serrestam;
 using ConcertBooking.MAUI.Services;
 using ConcertBooking.MAUI.ViewModels;
+using ConcertBooking.MAUI.Views;
 
 namespace ConcertBooking.MAUI
 {
@@ -26,6 +27,7 @@ namespace ConcertBooking.MAUI
 
             builder.Services.AddSingleton<ApiService>();
             builder.Services.AddTransient<ConcertViewModel>();
+            builder.Services.AddTransient<ConcertPage>();
 
             return builder.Build();
         }

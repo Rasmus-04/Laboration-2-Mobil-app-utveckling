@@ -1,7 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using ConcertBooking.MAUI.DTOs;
+using ConcertBooking.MAUI.Models;
 using ConcertBooking.MAUI.Services;
 
 namespace ConcertBooking.MAUI.ViewModels;
@@ -16,7 +16,7 @@ public partial class ConcertViewModel : ObservableObject
     }
 
     [ObservableProperty]
-    private ObservableCollection<ConcertDto> concerts = [];
+    private ObservableCollection<Concert> concerts = [];
 
     [ObservableProperty]
     private bool isBusy;
@@ -37,7 +37,13 @@ public partial class ConcertViewModel : ObservableObject
 
             var concertsFromApi = await _apiService.GetConcertsAsync();
 
-            Concerts = new ObservableCollection<ConcertDto>(concertsFromApi);
+            Concerts = new ObservableCollection<Concert>(concertsFromApi.Select(dto => new Concert
+                {
+                    Id = dto.Id,
+                    Title = dto.Title,
+                    Description = dto.Description,
+                    NumberOfBookings = dto.NumberOfBookings
+                }));
         }
         catch (HttpRequestException)
         {
