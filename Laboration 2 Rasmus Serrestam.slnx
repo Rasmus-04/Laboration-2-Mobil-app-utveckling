@@ -1,5 +1,7 @@
 <Solution>
   <Project Path="ConcertBooking.API/ConcertBooking.API.csproj" Id="790c600f-395b-4838-90d4-8a5a3b3c29cd" />
   <Project Path="ConcertBooking.Data/ConcertBooking.Data.csproj" Id="fbce3463-2c28-46b7-9392-49dc323a8520" />
-  <Project Path="ConcertBooking.MAUI/ConcertBooking.MAUI.csproj" />
+  <Project Path="ConcertBooking.MAUI/ConcertBooking.MAUI.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

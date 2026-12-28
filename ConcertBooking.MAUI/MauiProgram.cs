@@ -23,7 +23,11 @@ namespace ConcertBooking.MAUI
     		builder.Logging.AddDebug();
 #endif
 
+#if ANDROID
+            builder.Services.AddSingleton(new HttpClient{BaseAddress = new Uri("http://10.0.2.2:5148/") });
+#else
             builder.Services.AddSingleton(new HttpClient{BaseAddress = new Uri("https://localhost:7237/")});
+#endif
 
             builder.Services.AddSingleton<ApiService>();
 

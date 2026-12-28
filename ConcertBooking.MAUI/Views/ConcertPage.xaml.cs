@@ -19,9 +19,8 @@ public partial class ConcertPage : ContentPage
     {
         base.OnAppearing();
 
-        if (_viewModel.Concerts.Count == 0)
-        {
-            _ = _viewModel.LoadConcertsCommand.ExecuteAsync(null);
-        }
+
+        _ = _viewModel.LoadConcertsCommand.ExecuteAsync(null);
+        
     }
 }
