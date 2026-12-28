@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ConcertBooking.MAUI.Views.PerformancePage"
+    Title="Performances">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,*"
+          RowSpacing="15">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="5">
+            <Label
+                Text="{Binding SelectedConcert.Title}"
+                FontSize="26"
+                FontAttributes="Bold" />
+
+            <Label
+                Text="{Binding SelectedConcert.Description}"
+                FontSize="14" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1">
+
+            <CollectionView ItemsSource="{Binding Performances}">
+                <CollectionView.EmptyView>
+                    <Label
+                        Text="No performances available."
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Padding="15"
+                            Margin="0,5"
+                            Stroke="#CCCCCC"
+                            StrokeThickness="1">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label
+                                    Text="{Binding DateTime, StringFormat='{0:dd MMMM yyyy HH:mm}'}"
+                                    FontSize="18"
+                                    FontAttributes="Bold" />
+
+                                <Label
+                                    Text="{Binding Location, StringFormat='Location: {0}'}" />
+
+                                <Label
+                                    Text="{Binding NumberOfBookings, StringFormat='Bookings: {0}'}"
+                                    FontAttributes="Bold" />
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+
+        </Grid>
+
+        <Label
+            Text="{Binding ErrorMessage}"
+            TextColor="Red"
+            Grid.Row="1"
+            VerticalOptions="End" />
+
+    </Grid>
+</ContentPage>

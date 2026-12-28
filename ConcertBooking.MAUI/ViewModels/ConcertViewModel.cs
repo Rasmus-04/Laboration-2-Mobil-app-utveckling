@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ConcertBooking.MAUI.Models;
 using ConcertBooking.MAUI.Services;
+using ConcertBooking.MAUI.Views;
 
 namespace ConcertBooking.MAUI.ViewModels;
 
@@ -23,6 +24,18 @@ public partial class ConcertViewModel : ObservableObject
 
     [ObservableProperty]
     private string? errorMessage;
+
+    [RelayCommand]
+    private async Task SelectConcertAsync(Concert? concert)
+    {
+        if (concert is null)
+            return;
+
+        await Shell.Current.GoToAsync(nameof(PerformancePage), new Dictionary<string, object>
+            {
+                ["SelectedConcert"] = concert
+            });
+    }
 
     [RelayCommand]
     private async Task LoadConcertsAsync()

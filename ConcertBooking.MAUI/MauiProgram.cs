@@ -26,8 +26,12 @@ namespace ConcertBooking.MAUI
             builder.Services.AddSingleton(new HttpClient{BaseAddress = new Uri("https://localhost:7237/")});
 
             builder.Services.AddSingleton<ApiService>();
+
             builder.Services.AddTransient<ConcertViewModel>();
             builder.Services.AddTransient<ConcertPage>();
+
+            builder.Services.AddTransient<PerformanceViewModel>();
+            builder.Services.AddTransient<PerformancePage>();
 
             return builder.Build();
         }

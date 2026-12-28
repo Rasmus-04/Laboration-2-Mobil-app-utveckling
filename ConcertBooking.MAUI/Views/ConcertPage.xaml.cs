@@ -1,3 +1,4 @@
+using ConcertBooking.MAUI.Models;
 using ConcertBooking.MAUI.ViewModels;
 
 namespace ConcertBooking.MAUI.Views;

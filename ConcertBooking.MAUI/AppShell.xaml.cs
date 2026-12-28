@@ -1,9 +1,13 @@
-﻿namespace Laboration_2_Rasmus_Serrestam;
+﻿using ConcertBooking.MAUI.Views;
+
+namespace Laboration_2_Rasmus_Serrestam;
 
 public partial class AppShell : Shell
 {
     public AppShell()
     {
         InitializeComponent();
+
+        Routing.RegisterRoute(nameof(PerformancePage), typeof(PerformancePage));
     }
 }
