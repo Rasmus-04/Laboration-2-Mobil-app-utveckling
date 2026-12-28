@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using ConcertBooking.MAUI.DTOs;
 using ConcertBooking.MAUI.Models;
 using ConcertBooking.MAUI.Services;
+using ConcertBooking.MAUI.Views;
 
 namespace ConcertBooking.MAUI.ViewModels;
 
@@ -66,5 +67,14 @@ public partial class PerformanceViewModel : ObservableObject
         {
             IsBusy = false;
         }
+    }
+
+    [RelayCommand]
+    private async Task BookPerformanceAsync(Performance? performance)
+    {
+        if (performance is null)
+            return;
+
+        await Shell.Current.GoToAsync(nameof(BookingPage), new Dictionary<string, object>{ ["SelectedPerformance"] = performance});
     }
 }

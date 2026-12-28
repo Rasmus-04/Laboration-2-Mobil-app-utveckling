@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:ConcertBooking.MAUI.Converters"
+    x:Class="ConcertBooking.MAUI.Views.BookingPage"
+    Title="Book Performance">
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:InverseBoolConverter
+            x:Key="InverseBoolConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="18">
+
+            <Label
+                Text="Complete Your Booking"
+                FontSize="26"
+                FontAttributes="Bold" />
+
+            <Border Padding="15" Stroke="#CCCCCC">
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Selected Performance"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+
+                    <Label
+                        Text="{Binding SelectedPerformance.DateTime, StringFormat='{0:dd MMMM yyyy HH:mm}'}" />
+
+                    <Label
+                        Text="{Binding SelectedPerformance.Location, StringFormat='Location: {0}'}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Your Name" />
+
+            <Entry
+                Placeholder="Enter your name"
+                Text="{Binding CustomerName}"
+                MaxLength="100" />
+
+            <Label Text="Your Email" />
+
+            <Entry
+                Placeholder="Enter your email"
+                Keyboard="Email"
+                Text="{Binding CustomerEmail}"
+                MaxLength="254" />
+
+            <Button
+                Text="Book Performance"
+                Command="{Binding CreateBookingCommand}"
+                IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}" />
+
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}" />
+
+            <Label
+                Text="{Binding ErrorMessage}"
+                TextColor="Red" />
+
+            <Label
+                Text="{Binding SuccessMessage}"
+                TextColor="Green" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
