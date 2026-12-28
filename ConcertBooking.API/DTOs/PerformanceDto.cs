@@ -1,6 +1,14 @@
-﻿namespace ConcertBooking.API.DTOs
+﻿namespace ConcertBooking.API.DTOs;
+
+public class PerformanceDto
 {
-    public class PerformanceDto
-    {
-    }
+    public int Id { get; set; }
+
+    public DateTime DateTime { get; set; }
+
+    public string Location { get; set; } = string.Empty;
+
+    public int ConcertId { get; set; }
+
+    public int NumberOfBookings { get; set; }
 }
