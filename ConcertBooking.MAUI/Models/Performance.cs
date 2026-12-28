@@ -1,6 +1,8 @@
-﻿namespace ConcertBooking.MAUI.Models;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 
-public class Performance
+namespace ConcertBooking.MAUI.Models;
+
+public partial class Performance : ObservableObject
 {
     public int Id { get; set; }
 
@@ -10,5 +12,6 @@ public class Performance
 
     public int ConcertId { get; set; }
 
-    public int NumberOfBookings { get; set; }
+    [ObservableProperty]
+    private int numberOfBookings;
 }

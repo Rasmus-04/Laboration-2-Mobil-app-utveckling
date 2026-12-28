@@ -61,6 +61,19 @@ public class BookingController : ControllerBase
         if (string.IsNullOrWhiteSpace(dto.CustomerName))
             return BadRequest("Customer name is required.");
 
+        var customerName = dto.CustomerName.Trim();
+        var customerEmail = dto.CustomerEmail?.Trim();
+
+        if (customerName.Length > 100)
+            return BadRequest("Customer name is too long.");
+
+        if (string.IsNullOrWhiteSpace(customerEmail))
+            return BadRequest("Customer email is required.");
+
+        if (!new System.ComponentModel.DataAnnotations.EmailAddressAttribute().IsValid(customerEmail))
+            return BadRequest("Invalid email address.");
+        
+
         // Check that the performance exists.
         var performance = await _unitOfWork.Performances.GetByIdAsync(dto.PerformanceId, cancellationToken);
 

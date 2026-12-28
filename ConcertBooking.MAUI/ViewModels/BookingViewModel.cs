@@ -75,6 +75,7 @@ public partial class BookingViewModel : ObservableObject
             };
 
             await _apiService.CreateBookingAsync(bookingDto);
+            SelectedPerformance.NumberOfBookings++;
 
             SuccessMessage = "Your booking was created successfully!";
 
