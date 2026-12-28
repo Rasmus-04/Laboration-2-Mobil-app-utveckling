@@ -77,4 +77,18 @@ public partial class PerformanceViewModel : ObservableObject
 
         await Shell.Current.GoToAsync(nameof(BookingPage), new Dictionary<string, object>{ ["SelectedPerformance"] = performance});
     }
+
+    [RelayCommand]
+    private async Task ShowBookingsAsync(Performance? performance)
+    {
+        if (performance is null || SelectedConcert is null)
+            return;
+
+        await Shell.Current.GoToAsync(nameof(PerformanceBookingsPage),
+            new Dictionary<string, object>
+            {
+                ["SelectedPerformance"] = performance,
+                ["SelectedConcert"] = SelectedConcert
+            });
+    }
 }

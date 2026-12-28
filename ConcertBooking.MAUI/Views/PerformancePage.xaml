@@ -54,6 +54,9 @@
                                 <Button
                                     Text="Book Performance" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
                                     Path=BindingContext.BookPerformanceCommand}" CommandParameter="{Binding .}" />
+                                <Button
+                                Text="Show Bookings" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                Path=BindingContext.ShowBookingsCommand}" CommandParameter="{Binding .}" />
 
                             </VerticalStackLayout>
                         </Border>

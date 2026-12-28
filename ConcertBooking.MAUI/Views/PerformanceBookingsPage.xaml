@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ConcertBooking.MAUI.Views.PerformanceBookingsPage"
+    Title="Performance Bookings">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Concert information -->
+            <Label
+                Text="{Binding SelectedConcert.Title}"
+                FontSize="26"
+                FontAttributes="Bold" />
+
+            <Label
+                Text="{Binding SelectedConcert.Description}"
+                FontSize="14" />
+
+            <Label
+                Text="Performance Details"
+                FontSize="20"
+                FontAttributes="Bold" />
+
+            <Border Padding="15" Stroke="#CCCCCC">
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="{Binding SelectedPerformance.DateTime,
+                               StringFormat='{0:dd MMMM yyyy HH:mm}'}"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+
+                    <Label
+                        Text="{Binding SelectedPerformance.Location,
+                               StringFormat='Location: {0}'}" />
+
+                    <Label
+                        Text="{Binding Bookings.Count,
+                               StringFormat='Number of bookings: {0}'}"
+                        FontAttributes="Bold" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Text="Bookings"
+                FontSize="20"
+                FontAttributes="Bold" />
+
+            <Label
+                Text="{Binding ErrorMessage}"
+                TextColor="Red" />
+
+            <Label
+                Text="{Binding SuccessMessage}"
+                TextColor="Green" />
+
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}" />
+
+            <CollectionView
+                ItemsSource="{Binding Bookings}"
+                SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <Label
+                        Text="No bookings for this performance."
+                        HorizontalOptions="Center"
+                        Padding="15" />
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Padding="15"
+                            Margin="0,5"
+                            Stroke="#CCCCCC">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label
+                                    Text="{Binding CustomerName}"
+                                    FontSize="18"
+                                    FontAttributes="Bold" />
+
+                                <Label
+                                    Text="{Binding CustomerEmail}" />
+
+                                <Button
+                                    Text="Remove Booking"
+                                    BackgroundColor="#B42318"
+                                    TextColor="White"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                              Path=BindingContext.RemoveBookingCommand}"
+                                    CommandParameter="{Binding .}" />
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

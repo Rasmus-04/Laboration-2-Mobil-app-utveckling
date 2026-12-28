@@ -36,6 +36,9 @@ namespace ConcertBooking.MAUI
             builder.Services.AddTransient<BookingViewModel>();
             builder.Services.AddTransient<BookingPage>();
 
+            builder.Services.AddTransient<PerformanceBookingsViewModel>();
+            builder.Services.AddTransient<PerformanceBookingsPage>();
+
             return builder.Build();
         }
     }

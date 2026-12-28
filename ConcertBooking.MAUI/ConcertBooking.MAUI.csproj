@@ -80,6 +80,9 @@
 	  <MauiXaml Update="Views\ConcertPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\PerformanceBookingsPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\PerformancePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
