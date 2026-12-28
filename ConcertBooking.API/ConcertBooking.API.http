@@ -9,7 +9,7 @@ POST https://localhost:7237/api/Booking
 Content-Type: application/json
 
 {
-    "performanceId": 122,
+    "performanceId": 1,
     "customerName": "Test Customer",
     "customerEmail": "test@example.com"
 }
